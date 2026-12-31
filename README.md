@@ -170,8 +170,8 @@ python3 scripts/generate_provenance.py
 
 Source code for release `v1.0.0` is licensed under the MIT License (`LICENSE`). Citation metadata is in `CITATION.cff`.
 
-- Software archive (Zenodo `v1.0.0`): pending release minting via GitHub-Zenodo integration (`https://github.com/refscaff-bench/exp-03-tool-parameters`).
-- Dataset archive (Zenodo `v1.0.0`): pending release minting (`exp-03-tool-parameters-dataset-v1.0.0.tar.gz`, standardized Part A scaffolds, QUAST reports, and summary tables).
+- Software archive (Zenodo `v1.0.0`): https://doi.org/10.5281/zenodo.25847150
+- Dataset archive (Zenodo `v1.0.0`): https://doi.org/10.5281/zenodo.25847253 (`exp-03-tool-parameters-dataset-v1.0.0.tar.gz`, standardized Part A scaffolds, QUAST reports, and summary tables).
 - File-level SHA-256 checksums, container tag, library versions, and design counts are recorded in `results/provenance.json`.
 
 Raw sequences (`data/`), logs (`logs/`), smoke artifacts (`config/smoke/`, `results/smoke/`), per-job scaffolding workdirs (`results/*/work/`), per-sample plots (`results/*/plots/`), HTML reports (`results/*/report/`), and host-tagged execution provenance (`results/*/provenance/`) are excluded via `.gitignore`.

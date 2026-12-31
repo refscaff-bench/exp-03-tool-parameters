@@ -4,6 +4,7 @@ title: "RefScaff-Bench Experiment 03: Algorithmic Hyperparameters and N-Gap Padd
 type: software
 version: "1.0.0"
 date-released: "2026-12-31"
+doi: "10.5281/zenodo.25847150"
 abstract: >-
   Reproducible one-factor-at-a-time hyperparameter ablation (156 new runs
   paired with 78 exp-02 K05_DEFAULT baselines) and exact-paired N-gap padding
