@@ -1,0 +1,56 @@
+experiment:
+  id: exp-03
+  title: 'Exp-03 Part A1: MeDuSa Hyperparameters (SAME_SP)'
+  description: Isolated SAME_SP parameter sensitivity sweep for MeDuSa (distance estimation,
+    weighting w2, and random rounds=20).
+paths:
+  samples_tsv: /config/samples_same_sp.tsv
+  data_root: /data
+  results_dir: /results/partA_medusa_same
+  work_dir: /results/partA_medusa_same/work
+  databases_dir: null
+sanitization:
+  allowed_alphabet: ATCGN
+  replace_char: N
+  enforce_unique_headers_for_ragout: true
+scaffolders:
+  enabled:
+  - medusa
+conditions:
+- condition_id: MEDUSA_DIST
+  panel_top_k: 5
+  medusa_params:
+    distance_estimation: true
+    weighting_w2: false
+    random_rounds: 5
+  standardization:
+    gap_padding_mode: native
+    fixed_gap_bp: 100
+- condition_id: MEDUSA_W2
+  panel_top_k: 5
+  medusa_params:
+    distance_estimation: false
+    weighting_w2: true
+    random_rounds: 5
+  standardization:
+    gap_padding_mode: native
+    fixed_gap_bp: 100
+- condition_id: MEDUSA_R20
+  panel_top_k: 5
+  medusa_params:
+    distance_estimation: false
+    weighting_w2: false
+    random_rounds: 20
+  standardization:
+    gap_padding_mode: native
+    fixed_gap_bp: 100
+ani:
+  enabled: false
+  method: skani
+  anti_leakage_max_ani: 100.0
+mining:
+  enabled: false
+execution:
+  threads_per_job: 4
+  scaffolder_timeout_sec: 21600
+  keep_workdirs: false

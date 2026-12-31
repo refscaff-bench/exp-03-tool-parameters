@@ -1,0 +1,101 @@
+experiment:
+  id: exp-03
+  title: 'Exp-03 Part A4: Ragout Hyperparameters (SAME_SP)'
+  description: Isolated SAME_SP parameter sensitivity sweep for Ragout (ANI-NJ tree,
+    fine synteny blocks, refine, and solid-scaffolds).
+paths:
+  samples_tsv: /config/samples_same_sp.tsv
+  data_root: /data
+  results_dir: /results/partA_ragout_same
+  work_dir: /results/partA_ragout_same/work
+  databases_dir: null
+sanitization:
+  allowed_alphabet: ATCGN
+  replace_char: N
+  enforce_unique_headers_for_ragout: true
+scaffolders:
+  enabled:
+  - ragout
+conditions:
+- condition_id: RAGOUT_ANINJ
+  panel_top_k: 5
+  ragout_params:
+    tree_mode: auto_ani_nj
+    synteny_blocks_schedule:
+    - - 5000
+      - 500
+      - 100
+    - - 500
+      - 100
+      - 50
+    refine: false
+    solid_scaffolds: false
+    repeats: false
+    include_unplaced: true
+  standardization:
+    gap_padding_mode: native
+    fixed_gap_bp: 100
+- condition_id: RAGOUT_FINE
+  panel_top_k: 5
+  ragout_params:
+    tree_mode: auto_synteny
+    synteny_blocks_schedule:
+    - - 500
+      - 100
+      - 50
+    - - 200
+      - 50
+      - 20
+    refine: false
+    solid_scaffolds: false
+    repeats: false
+    include_unplaced: true
+  standardization:
+    gap_padding_mode: native
+    fixed_gap_bp: 100
+- condition_id: RAGOUT_REFINE
+  panel_top_k: 5
+  ragout_params:
+    tree_mode: auto_synteny
+    synteny_blocks_schedule:
+    - - 5000
+      - 500
+      - 100
+    - - 500
+      - 100
+      - 50
+    refine: true
+    solid_scaffolds: false
+    repeats: false
+    include_unplaced: true
+  standardization:
+    gap_padding_mode: native
+    fixed_gap_bp: 100
+- condition_id: RAGOUT_SOLID
+  panel_top_k: 5
+  ragout_params:
+    tree_mode: auto_synteny
+    synteny_blocks_schedule:
+    - - 5000
+      - 500
+      - 100
+    - - 500
+      - 100
+      - 50
+    refine: false
+    solid_scaffolds: true
+    repeats: false
+    include_unplaced: true
+  standardization:
+    gap_padding_mode: native
+    fixed_gap_bp: 100
+ani:
+  enabled: false
+  method: skani
+  anti_leakage_max_ani: 100.0
+mining:
+  enabled: false
+execution:
+  threads_per_job: 4
+  scaffolder_timeout_sec: 21600
+  keep_workdirs: false

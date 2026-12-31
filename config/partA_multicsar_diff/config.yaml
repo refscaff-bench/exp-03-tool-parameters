@@ -1,0 +1,37 @@
+experiment:
+  id: exp-03
+  title: 'Exp-03 Part A3: Multi-CSAR PROmer Aligner (DIFF_SP)'
+  description: Isolated DIFF_SP evaluation of Multi-CSAR PROmer protein-level alignment
+    under cross-species divergence.
+paths:
+  samples_tsv: /config/samples_diff_sp.tsv
+  data_root: /data
+  results_dir: /results/partA_multicsar_diff
+  work_dir: /results/partA_multicsar_diff/work
+  databases_dir: null
+sanitization:
+  allowed_alphabet: ATCGN
+  replace_char: N
+  enforce_unique_headers_for_ragout: true
+scaffolders:
+  enabled:
+  - multicsar
+conditions:
+- condition_id: DIFF_MCSAR_PRO
+  panel_top_k: 5
+  multicsar_params:
+    aligner: pro
+    weighting: false
+  standardization:
+    gap_padding_mode: native
+    fixed_gap_bp: 100
+ani:
+  enabled: false
+  method: skani
+  anti_leakage_max_ani: 100.0
+mining:
+  enabled: false
+execution:
+  threads_per_job: 4
+  scaffolder_timeout_sec: 21600
+  keep_workdirs: false
